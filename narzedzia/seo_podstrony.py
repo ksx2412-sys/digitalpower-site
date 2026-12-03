@@ -45,7 +45,7 @@ def popraw(plik: pathlib.Path, klucz: str):
         lang = re.search(r'<html lang="(\w+)"', h).group(1)
         dane = {'@context': 'https://schema.org', '@type': 'Service' if klucz != 'kontakt' else 'ContactPage',
                 'name': tytul, 'description': opis, 'url': url, 'inLanguage': lang}
-        firma = {'@type': 'Organization', 'name': 'Digital 3D Power', 'url': 'https://digitalpower.art/'}
+        firma = {'@type': 'Organization', 'name': 'Digital Power Art', 'url': 'https://digitalpower.art/'}
         if klucz == 'kontakt':
             dane['about'] = firma
         else:
