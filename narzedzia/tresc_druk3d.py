@@ -124,9 +124,9 @@ def uruchom():
         if j == 'de':
             h = h.replace(STARY_T, NOWY_T).replace(STARY_O, NOWY_O)
             h = h.replace('"url": "https://digitalpower.art/3d-druck/", "inLanguage": "de", "provider": {"@type": "Organization", '
-                          '"name": "Digital 3D Power", "url": "https://digitalpower.art/"}, "areaServed": {"@type": "City", "name": "Dortmund"}',
+                          '"name": "Digital Power Art", "url": "https://digitalpower.art/"}, "areaServed": {"@type": "City", "name": "Dortmund"}',
                           '"url": "https://digitalpower.art/3d-druck/", "inLanguage": "de", "provider": {"@type": "Organization", '
-                          '"name": "Digital 3D Power", "url": "https://digitalpower.art/"}, "areaServed": {"@type": "Country", "name": "Deutschland"}')
+                          '"name": "Digital Power Art", "url": "https://digitalpower.art/"}, "areaServed": {"@type": "Country", "name": "Deutschland"}')
         plik.write_text(h, 'utf-8')
         print('treść druk 3D ok', t['plik'])
     tr = ROOT / 'trasy.js'
