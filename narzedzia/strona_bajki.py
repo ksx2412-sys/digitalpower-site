@@ -411,7 +411,7 @@ def strona(j):
 <footer class="stopka">
   <div class="stopka-gora">
     <div>
-      <a class="logo" href="{t['home']}" translate="no"><img src="/media/logo-circle.png" alt=""><span><b class="w-digital">Digital</b><em>3D</em><b class="w-power">Power</b></span></a>
+      <a class="logo" href="{t['home']}" translate="no"><img src="/media/logo-circle.png" alt=""><span><b class="w-digital">Digital</b> <b class="w-power">Power</b> <i class="w-art">Art</i></span></a>
       <p>{e(t['stopka_p'])}</p>
       <nav class="social stopka-social" aria-label="Social Media"><a href="https://www.instagram.com/digitalpower.art/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">{IK_INSTA}</a><a href="https://www.tiktok.com/@digitalpower.art" target="_blank" rel="noopener noreferrer" aria-label="TikTok">{IK_TIKTOK}</a><a href="https://www.facebook.com/profile.php?id=61590071507349" target="_blank" rel="noopener noreferrer" aria-label="Facebook">{IK_FB}</a><a href="{ETSY}" target="_blank" rel="noopener noreferrer" aria-label="Etsy-Shop">{IK_ETSY}</a></nav>
     </div>
