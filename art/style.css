@@ -56,6 +56,7 @@
 .back{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:50;padding:13px 26px;border:0;border-radius:999px;background:#124bce;color:#fff;font-size:17px;font-weight:700;box-shadow:0 6px 22px rgba(10,30,90,.38),0 0 0 3px rgba(255,255,255,.85);white-space:nowrap}
 .back:hover{background:#123079;color:#fff}
 /* 17.12.2026 – telefon: odstęp między językami, flaga nie nachodzi na litery sąsiada */
-.languages{gap:10px}
-.languages a{gap:6px;min-width:0;padding:0 2px;white-space:nowrap}
-@media(max-width:370px){.languages{gap:6px}.languages a{gap:4px}}
+.languages{gap:8px}
+.languages a{gap:5px;min-width:0;padding:0;white-space:nowrap}
+header .brand{font-size:clamp(14px,4.1vw,21px)}
+@media(max-width:370px){.languages{gap:5px}.languages a{gap:4px}header .brand img{width:34px;height:34px}}
