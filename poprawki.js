@@ -19,7 +19,7 @@
  inp.addEventListener('change',od);new MutationObserver(od).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});window.addEventListener('hashchange',od);document.addEventListener('click',function(){setTimeout(od,60)});od();
 })();
 
-/* Poprawki 28.10.2026 (2/2): formularz wysyła dane i plik (STL, 3MF, zdjęcie, PDF) prosto na dpx369@gmail.com
+/* Poprawki 28.10.2026 (2/2): formularz wysyła dane i plik (STL, 3MF, zdjęcie, PDF) prosto na kontakt@digitalpower.art
    przez Google Apps Script (konto dpx369). Zamiast otwierania programu pocztowego. */
 (function(){
  var URL_SKRYPTU='https://script.google.com/macros/s/AKfycbw7ceQCslGjrgpgRRAUH_XDOx5jErVlY-SXowUebrwzSE_SMR_nuyKiAo4kqkLcvyek/exec';
@@ -35,7 +35,7 @@
       wys:'Wird gesendet …', ok:'Danke! Ihre Anfrage ist bei uns angekommen. Wir melden uns in Kürze.',
       err:'Bitte Name, Nachricht und E-Mail oder Telefon ausfüllen.',
       big:'Die Datei ist größer als 25 MB. Bitte laden Sie sie z. B. bei Google Drive oder WeTransfer hoch und fügen Sie den Link ein.',
-      fail:'Senden hat nicht geklappt. Bitte schreiben Sie direkt an dpx369@gmail.com.',
+      fail:'Senden hat nicht geklappt. Bitte schreiben Sie direkt an kontakt@digitalpower.art.',
       plik:'Datei (wird mitgeschickt): '},
   pl:{fo_b:'Wyślij zapytanie',
       fo_f:'Pliki do 25 MB. Większe prześlij jako link.',
@@ -45,7 +45,7 @@
       wys:'Wysyłanie…', ok:'Dziękujemy! Zapytanie do nas dotarło. Odezwiemy się wkrótce.',
       err:'Uzupełnij imię, wiadomość oraz e-mail lub telefon.',
       big:'Plik ma ponad 25 MB. Wgraj go np. na Google Drive lub WeTransfer i wklej link.',
-      fail:'Wysyłanie się nie udało. Napisz bezpośrednio na dpx369@gmail.com.',
+      fail:'Wysyłanie się nie udało. Napisz bezpośrednio na kontakt@digitalpower.art.',
       plik:'Plik (wysyłany razem z zapytaniem): '},
   en:{fo_b:'Send request',
       fo_f:'Files up to 25 MB. Please send larger files as a link.',
@@ -55,7 +55,7 @@
       wys:'Sending…', ok:'Thank you! Your request has reached us. We will get back to you shortly.',
       err:'Please fill in your name, message and email or phone.',
       big:'The file is larger than 25 MB. Please upload it e.g. to Google Drive or WeTransfer and paste the link.',
-      fail:'Sending failed. Please write directly to dpx369@gmail.com.',
+      fail:'Sending failed. Please write directly to kontakt@digitalpower.art.',
       plik:'File (sent with the request): '}
  };
  var STARE=['Datei (bitte an die E-Mail anhängen): ','Plik (dołączę do e-maila): ','File (I will attach it to the email): '];

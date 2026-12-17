@@ -4,7 +4,7 @@
    Gdy wysłanie się nie uda, pokazuje gotowy e-mail z odstąpieniem. */
 (function(){
  var URL_SKRYPTU='https://script.google.com/macros/s/AKfycbw7ceQCslGjrgpgRRAUH_XDOx5jErVlY-SXowUebrwzSE_SMR_nuyKiAo4kqkLcvyek/exec';
- var ZIEL='dpx369@gmail.com';
+ var ZIEL='kontakt@digitalpower.art';
  var form=document.getElementById('widerruf'); if(!form) return;
  var info=document.getElementById('w-info');
  var TX={
