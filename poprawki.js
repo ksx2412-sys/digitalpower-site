@@ -6,18 +6,7 @@
  pole.parentNode.insertBefore(d,pole.nextSibling);
 })();
 
-/* Poprawki 15.10.2026: chowany przycisk Kontakt + własny przycisk wyboru pliku */
-(function(){
- var p=document.getElementById('plywajacy'),y=window.scrollY||0;
- window.addEventListener('scroll',function(){var n=window.scrollY||0;if(p){if(n>y+6&&n>120)p.classList.add('schowany');else if(n<y-6||n<120)p.classList.remove('schowany')}y=n},{passive:true});
- var T={de:['Datei auswählen','Keine Datei ausgewählt'],pl:['Wybierz plik','Nie wybrano pliku'],en:['Choose file','No file chosen']};
- var inp=document.getElementById('f-file');if(!inp)return;
- var w=document.createElement('div');w.className='fpl-wrap';inp.parentNode.insertBefore(w,inp);
- var bt=document.createElement('span');bt.className='fpl-btn';var nm=document.createElement('span');nm.className='fpl-nazwa';
- w.appendChild(bt);w.appendChild(nm);w.appendChild(inp);
- function od(){var t=T[document.documentElement.lang]||T.de;bt.textContent=t[0];nm.textContent=(inp.files&&inp.files[0])?inp.files[0].name:t[1]}
- inp.addEventListener('change',od);new MutationObserver(od).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});window.addEventListener('hashchange',od);document.addEventListener('click',function(){setTimeout(od,60)});od();
-})();
+
 
 /* Poprawki 28.10.2026 (2/2): formularz wysyła dane i plik (STL, 3MF, zdjęcie, PDF) prosto na kontakt@digitalpower.art
    przez Google Apps Script (konto dpx369). Zamiast otwierania programu pocztowego. */
@@ -29,30 +18,30 @@
  var TX={
   de:{fo_b:'Anfrage senden',
       fo_f:'Dateien bis 25 MB. Größere Dateien bitte als Link.',
-      fo_z:'Ihre Angaben und die Datei werden verschlüsselt direkt an unser Postfach übermittelt.',
+      fo_z:'Ihre Angaben und die Datei werden verschlüsselt direkt an mein Postfach übermittelt.',
       w_up2:'3MF empfohlen, STL möglich, bis 25 MB (größer: Link im Formular)',
-      mail:'E-Mail (für unsere Antwort)', plikpole:'Datei hochladen (STL, 3MF, Foto oder PDF, optional)', link:'Link zur Datei (optional, z. B. Google Drive, WeTransfer)',
-      wys:'Wird gesendet …', ok:'Danke! Ihre Anfrage ist bei uns angekommen. Wir melden uns in Kürze.',
+      mail:'E-Mail (für meine Antwort)', plikpole:'Datei hochladen (STL, 3MF, Foto oder PDF, optional)', link:'Link zur Datei (optional, z. B. Google Drive, WeTransfer)',
+      wys:'Wird gesendet …', ok:'Danke! Ihre Anfrage ist bei mir angekommen. Ich melde mich in Kürze.',
       err:'Bitte Name, Nachricht und E-Mail oder Telefon ausfüllen.',
       big:'Die Datei ist größer als 25 MB. Bitte laden Sie sie z. B. bei Google Drive oder WeTransfer hoch und fügen Sie den Link ein.',
       fail:'Senden hat nicht geklappt. Bitte schreiben Sie direkt an kontakt@digitalpower.art.',
       plik:'Datei (wird mitgeschickt): '},
   pl:{fo_b:'Wyślij zapytanie',
       fo_f:'Pliki do 25 MB. Większe prześlij jako link.',
-      fo_z:'Twoje dane i plik trafiają szyfrowanym połączeniem prosto do naszej skrzynki.',
-      w_up2:'Zalecamy 3MF, STL też przyjmujemy, do 25 MB (większe: link w formularzu)',
+      fo_z:'Twoje dane i plik trafiają szyfrowanym połączeniem prosto do mojej skrzynki.',
+      w_up2:'Polecam 3MF, STL też przyjmuję, do 25 MB (większe: link w formularzu)',
       mail:'E-mail (do odpowiedzi)', plikpole:'Dodaj plik (STL, 3MF, zdjęcie lub PDF, opcjonalnie)', link:'Link do pliku (opcjonalnie, np. Google Drive, WeTransfer)',
-      wys:'Wysyłanie…', ok:'Dziękujemy! Zapytanie do nas dotarło. Odezwiemy się wkrótce.',
+      wys:'Wysyłanie…', ok:'Dziękujemy! Zapytanie do mnie dotarło. Odezwę się wkrótce.',
       err:'Uzupełnij imię, wiadomość oraz e-mail lub telefon.',
       big:'Plik ma ponad 25 MB. Wgraj go np. na Google Drive lub WeTransfer i wklej link.',
       fail:'Wysyłanie się nie udało. Napisz bezpośrednio na kontakt@digitalpower.art.',
       plik:'Plik (wysyłany razem z zapytaniem): '},
   en:{fo_b:'Send request',
       fo_f:'Files up to 25 MB. Please send larger files as a link.',
-      fo_z:'Your details and the file are sent encrypted straight to our mailbox.',
+      fo_z:'Your details and the file are sent encrypted straight to my mailbox.',
       w_up2:'3MF recommended, STL accepted, up to 25 MB (larger: link in the form)',
-      mail:'Email (for our reply)', plikpole:'Upload a file (STL, 3MF, photo or PDF, optional)', link:'Link to file (optional, e.g. Google Drive, WeTransfer)',
-      wys:'Sending…', ok:'Thank you! Your request has reached us. We will get back to you shortly.',
+      mail:'Email (for my reply)', plikpole:'Upload a file (STL, 3MF, photo or PDF, optional)', link:'Link to file (optional, e.g. Google Drive, WeTransfer)',
+      wys:'Sending…', ok:'Thank you! Your request has reached me. I will get back to you shortly.',
       err:'Please fill in your name, message and email or phone.',
       big:'The file is larger than 25 MB. Please upload it e.g. to Google Drive or WeTransfer and paste the link.',
       fail:'Sending failed. Please write directly to kontakt@digitalpower.art.',
@@ -101,6 +90,7 @@
  document.addEventListener('submit',function(e){
   if(e.target!==form) return;
   e.preventDefault(); e.stopPropagation();
+ if(!['digitalpower.art','www.digitalpower.art'].includes(location.hostname)){info('Preview · kontakt@digitalpower.art',false);return;}
   var t=TX[L()];
   var v=function(id){var x=document.getElementById(id);return x?x.value.trim():''};
   bezCeny();
@@ -118,7 +108,7 @@
   .then(function(r){return r.json()})
   .then(function(o){
     if(!o||!o.ok) throw new Error(o&&o.fehler||'blad');
-    info(t.ok,true);
+    if(hp.value)return;info(t.ok,true);document.dispatchEvent(new Event('dpa-confirmed'));
     ['f-msg','f-link'].forEach(function(id){var x=document.getElementById(id);if(x)x.value=''});
     if(fp){fp.value='';fp.dispatchEvent(new Event('change'));}
   })

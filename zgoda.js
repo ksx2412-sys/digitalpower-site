@@ -1,4 +1,4 @@
-/* Zgoda na cookies + Piksel Meta + tag Google (15.11.2026).
+if(location.hostname==='digitalpower.art'||location.hostname==='www.digitalpower.art'){/* Zgoda na cookies + Piksel Meta + tag Google (15.11.2026).
    Nic się nie ładuje, dopóki odwiedzający nie kliknie „Akzeptieren”.
    Dopóki oba identyfikatory poniżej są puste, skrypt nie robi nic i baner się nie pokazuje. */
 (function(){
@@ -19,9 +19,9 @@
   var KLUCZ='dp_zgoda_v1', d=document, w=window, zaladowane=false;
   var kto=[META_PIXEL?'Meta':'',GOOGLE_TAG?'Google':''].filter(Boolean);
   var T={
-    de:{t:'Wir nutzen Cookies von '+kto.join(' und ')+', um zu messen, wie unsere Website genutzt wird und ob unsere Werbung wirkt – nur mit Ihrer Zustimmung.',w:'Mehr dazu in der Datenschutzerklärung',tak:'Akzeptieren',nie:'Ablehnen',u:'Cookie-Einstellungen',p:'/datenschutz.html'},
-    pl:{t:'Używamy plików cookie '+kto.join(' i ')+', żeby mierzyć, jak korzysta się ze strony i czy nasze reklamy działają – tylko za Twoją zgodą.',w:'Więcej w polityce prywatności',tak:'Akceptuję',nie:'Odrzucam',u:'Ustawienia cookies',p:'/polityka-prywatnosci.html'},
-    en:{t:'We use cookies from '+kto.join(' and ')+' to measure how the website is used and whether our ads work – only with your consent.',w:'More in the privacy policy',tak:'Accept',nie:'Decline',u:'Cookie settings',p:'/privacy-policy.html'}
+    de:{t:'Ich nutze Cookies von '+kto.join(' und ')+', um zu messen, wie meine Website genutzt wird und ob meine Werbung wirkt – nur mit Ihrer Zustimmung.',w:'Mehr dazu in der Datenschutzerklärung',tak:'Akzeptieren',nie:'Ablehnen',u:'Cookie-Einstellungen',p:'/datenschutz.html'},
+    pl:{t:'Używam plików cookie '+kto.join(' i ')+', żeby mierzyć, jak korzysta się ze strony i czy moje reklamy działają – tylko za Twoją zgodą.',w:'Więcej w polityce prywatności',tak:'Akceptuję',nie:'Odrzucam',u:'Ustawienia cookies',p:'/polityka-prywatnosci.html'},
+    en:{t:'I use cookies from '+kto.join(' and ')+' to measure how the website is used and whether my ads work – only with your consent.',w:'More in the privacy policy',tak:'Accept',nie:'Decline',u:'Cookie settings',p:'/privacy-policy.html'}
   };
   function jez(){var l=(d.documentElement.lang||'de').slice(0,2);return T[l]?l:'de';}
   function czytaj(){try{return localStorage.getItem(KLUCZ);}catch(e){return null;}}
@@ -72,14 +72,8 @@
   ['pushState','replaceState'].forEach(function(n){var o=history[n];history[n]=function(){var s=location.pathname;var r=o.apply(this,arguments);if(location.pathname!==s)setTimeout(odslona,50);return r;};});
   w.addEventListener('popstate',function(){setTimeout(odslona,50);});
 
-  // Wysłany formularz = zapytanie.
-  d.addEventListener('submit',function(e){
-    var f=e.target; if(!f||!f.checkValidity||!f.checkValidity()) return;
-    if(f.id==='formularz'){var a=d.getElementById('f-name'),b=d.getElementById('f-msg'); if(!a||!b||!a.value.trim()||!b.value.trim()) return;}
-    zapytanie();
-  },true);
-
-  var baner=null;
+  d.addEventListener('dpa-confirmed',zapytanie);
+var baner=null;
   function styl(){
     if(d.getElementById('zgoda-styl')) return;
     var s=d.createElement('style'); s.id='zgoda-styl';
@@ -126,3 +120,5 @@
   }
   if(d.readyState==='loading') d.addEventListener('DOMContentLoaded',start); else start();
 })();
+
+}
