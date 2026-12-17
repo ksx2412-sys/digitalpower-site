@@ -38,6 +38,8 @@ if(location.hostname==='digitalpower.art'||location.hostname==='www.digitalpower
     if(GOOGLE_TAG){
       w.dataLayer=w.dataLayer||[]; w.gtag=function(){w.dataLayer.push(arguments);};
       w.gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
+      // laduj() działa tylko po kliknięciu „Akzeptuję” – dopiero wtedy włączamy zgodę reklamową (przy „Odrzucam” nic się nie ładuje).
+      w.gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
       if(GOOGLE_TAG.indexOf('GTM-')===0){
         w.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
         var g=d.createElement('script'); g.async=true; g.src='https://www.googletagmanager.com/gtm.js?id='+encodeURIComponent(GOOGLE_TAG); d.head.appendChild(g);
